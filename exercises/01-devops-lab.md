@@ -192,6 +192,16 @@ kad Docker nestartē. Pārbaudi to tagad.
 ⚡ Bieža kļūda: `docker version` parāda Client, bet Server vietā kļūdu. Docker
 Desktop nav palaists, vai nav ieslēgta WSL integrācija (2. solis).
 
+⚡ Bieža kļūda: `permission denied while trying to connect to the docker API at
+unix:///var/run/docker.sock`. Tavs lietotājs nav grupā `docker` (pārbaudi ar
+`$ id`). Pievieno to:
+```bash
+$ sudo usermod -aG docker $USER
+```
+Tad pārstartē WSL (`PS> wsl --shutdown`) un atver Ubuntu no jauna. Jaunā grupa
+darbojas tikai jaunās sesijās, tāpēc nepietiek tikai aizvērt termināli. Pārbaude:
+`$ id` rāda `docker`, un `$ docker version` rāda arī **Server**.
+
 ❓ Jautājumi
 1. `docker version` rāda **Client** un **Server**. Kur darbojas katrs no tiem?
 2. Izlasi tekstu, ko izdrukā `hello-world`. Uzskaiti 4 soļus, ko izpildīja Docker.

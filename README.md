@@ -28,6 +28,8 @@ A complete DevOps setup that runs on your own laptop:
 
 1. **WSL2 + Ubuntu**: in PowerShell (admin), run `wsl --install -d Ubuntu`, then reboot.
 2. **Docker Desktop**: in Settings → Resources → WSL integration, enable Ubuntu.
+   If `docker version` says *permission denied … /var/run/docker.sock*, run
+   `sudo usermod -aG docker $USER`, then `wsl --shutdown` in PowerShell and reopen Ubuntu.
 3. **VS Code** with the **WSL** extension. Open projects with `code .` from inside WSL.
 4. In Ubuntu: `sudo apt update && sudo apt install -y make git python3 openssh-client`.
 5. Keep all code in the Linux filesystem (`~/projects/...`), **never** under `/mnt/c`.
