@@ -274,6 +274,24 @@ Atsvaidzini lapu. Izmaini `index.html` un atsvaidzini vēlreiz. Kad esi pabeidzi
 ⚡ Bieža kļūda: `-p 8081:80` uzraksta otrādi. Kreisais skaitlis ir tavs dators,
 labais ir konteiners.
 
+⚡ Bieža kļūda: ar sējumu joprojām redzi *"Welcome to nginx!"*, un arī
+`$ docker exec web cat /usr/share/nginx/html/index.html` izdrukā nginx noklusējuma
+lapu. Tas nozīmē, ka tava mape konteinerā nav piemontēta. Ja ceļš pirms `:` nav
+absolūts esošs ceļš (piemēram, `~` netika izvērsts vai ceļā ir drukas kļūda),
+Docker var izveidot **nosauktu sējumu** (named volume), aizpildīt to ar attēla
+failiem un izmantot to atkārtoti. Tāpēc nepalīdz arī cits konteinera nosaukums vai
+ports. Pārbaudi:
+```bash
+$ docker inspect web --format '{{json .Mounts}}'   # jābūt "Type":"bind" un tavai mapei
+```
+Risinājums: palaid no mapes iekšienes ar absolūtu ceļu `$PWD`:
+```bash
+$ cd ~/projects/hello
+$ docker rm -f web
+$ docker run -d --name web -p 8081:80 -v "$PWD":/usr/share/nginx/html:ro nginx
+```
+Lieko sējumu atrodi ar `$ docker volume ls` un izdzēs ar `$ docker volume rm <nosaukums>`.
+
 🔬 Padziļināti: pirms izpildi `docker run --rm -it ubuntu bash` un pēc tam `exit`,
 paredzi, vai `docker ps -a` vēl rādīs šo konteineru. Kāpēc?
 
